@@ -21,6 +21,11 @@ terraform.rc
 # SSH keys
 *.pem
 
+# Local variable files (use terraform.tfvars.example as template)
+terraform.tfvars
+*.tfvars
+!*.tfvars.example
+
 # Editor and OS files
 .DS_Store
 .vscode/

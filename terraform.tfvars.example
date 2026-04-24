@@ -1,0 +1,44 @@
+cuenta           = "TU_CUENTA"
+proyecto         = "TU_PROYECTO-tualias"
+key_name         = "tu-key-name-tualias"
+private_key_path = "./tu-key-name-tualias.pem"
+vpc_id           = "vpc-xxxxxxxxxxxxxxxxx"
+
+tags = {
+  Project   = "TU_PROYECTO"
+  ManagedBy = "terraform"
+  Owner     = "tualias"
+}
+
+ec2_config = {
+  instance_1 = {
+    role_name     = "tu-ec2-role-tualias"
+    ami           = "ami-xxxxxxxxxxxxxxxxx"
+    instance_type = "t2.micro"
+    subnet_id     = "subnet-xxxxxxxxxxxxxxxxx"
+    policy_arn    = "arn:aws:iam::aws:policy/AmazonSSMManagedInstanceCore"
+    policy_arn1   = "arn:aws:iam::aws:policy/CloudWatchAgentServerPolicy"
+    tagsec2 = {
+      Name = "tu-ec2-name-tualias"
+      Role = "web"
+    }
+    root_block_device = {
+      volume_size = 8
+      volume_type = "gp3"
+      iops        = 3000
+    }
+  }
+}
+
+sg_config = {
+  instance_1 = {
+    name                 = "ause-sg-tucuenta-tuproyecto-tualias"
+    description          = "SG para EC2"
+    vpc_id               = "vpc-xxxxxxxxxxxxxxxxx"
+    projectsecuritygroup = "tuproyecto-tualias"
+    ingress_rules = [
+      { from_port = 22, to_port = 22, protocol = "tcp", cidr_blocks = ["TU_IP_PUBLICA/32"] },
+      { from_port = 80, to_port = 80, protocol = "tcp", cidr_blocks = ["0.0.0.0/0"] }
+    ]
+  }
+}
